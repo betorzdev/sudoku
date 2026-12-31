@@ -3,16 +3,7 @@ import { test } from 'node:test';
 
 import { theme } from '../theme.ts';
 import { layOut } from './layout.ts';
-
-const screens = {
-  'small, three-button navigation': [360, 640, 24, 48],
-  'small, gestures': [360, 640, 24, 24],
-  'common Android': [360, 800, 32, 48],
-  'large Android': [412, 915, 32, 24],
-  'large iPhone': [430, 932, 59, 34],
-  'iPhone SE': [375, 667, 20, 0],
-  tablet: [768, 1024, 24, 20],
-} as const;
+import { screens } from './screens.ts';
 
 for (const [name, [width, height, top, bottom]] of Object.entries(screens)) {
   for (const fontScale of [1, 1.3, 2]) {

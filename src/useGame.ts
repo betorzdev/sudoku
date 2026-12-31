@@ -34,7 +34,7 @@ export function useGame() {
         change((game) => hint(game, selected));
         return cell;
       },
-      /** Replaces the current game for good: ask first if it may be a wrong tap. */
+      /** Replaces the current game for good. The hardest level can take a moment to make. */
       newGame: (level: Level) => change(() => startGame(generatePuzzle(level))),
     };
   }, []);

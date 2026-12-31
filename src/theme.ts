@@ -17,6 +17,9 @@ export const theme = {
     boxLine: '#64764c',
     wrong: '#ad2b23',
     wrongSurface: '#fbe9e5',
+    /** The digits in the small picture of her game. */
+    pictureGiven: '#4c5a3c',
+    pictureOwn: '#9db57e',
   },
   /** Keys are font names as loaded in App.tsx: weight comes from the font, never from fontWeight. */
   font: { bold: 'YsabeauOffice_700Bold', medium: 'YsabeauOffice_500Medium' },
@@ -27,6 +30,11 @@ export const theme = {
     praiseLine: 1.15,
     button: 17,
     mainButton: 19,
+    /** The level choice: its question, the easy level, the other three and the way back. */
+    question: { compact: 24, tall: 28 },
+    easyLevel: { compact: 34, tall: 40 },
+    level: { compact: 23, tall: 26 },
+    back: 20,
     /** Digits fill their place, so they follow it instead of the phone's font size. */
     digitPerCell: 0.88,
     /** How far below the middle of its line the font draws a digit. */
@@ -61,6 +69,18 @@ export const theme = {
     frame: 1.5,
     border: 1,
     wrongBorder: 2,
+    questionHeader: { compact: 58, tall: 84 },
+    /** Share of the free height for each level, easy first and tallest. */
+    levelShares: [0.31, 0.245, 0.23, 0.215],
+    easyMark: { compact: 48, tall: 64 },
+    levelMark: { compact: 36, tall: 48 },
+    levelMarkStroke: 1.5,
+    backButton: { compact: 60, tall: 76 },
+    picture: { compact: 44, tall: 56 },
+    /** On the 56 units the picture is drawn in. */
+    pictureFrame: 1.5,
+    pictureLine: 1,
+    pictureDot: 2.9,
     strike: { width: 0.64, height: 2, angle: '-38deg' },
   },
   space: {
@@ -80,9 +100,17 @@ export const theme = {
     newSide: 14,
     mainSide: 34,
     finished: 18,
+    level: { compact: 9, tall: 12 },
+    levelSide: { compact: 24, tall: 30 },
+    aboveBack: { compact: 12, tall: 22 },
+    belowBack: { compact: 8, tall: 18 },
+    levelGap: 12,
+    picture: 9,
     /** Gap between a cell's edge and its mark. */
     mark: { selected: 1, wrong: 2, same: 3 },
   },
+  /** The levels that aren't being started. */
+  fadedOpacity: 0.4,
   /** Two opposite corners round and two almost square: the outline of a leaf. */
   leaf: {
     board: [20, 5],

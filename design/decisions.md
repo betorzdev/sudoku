@@ -6,7 +6,7 @@ What Albert has chosen, newest last. The variants pages themselves are not kept.
 
 - **Opening**: straight on the game where it was left, no menu. A visible button starts another one.
 - **Levels**: four, easy ones first. She taps "Nuevo" and picks the difficulty she wants at that moment:
-  no catalogue, and no end of sudokus. How the choice looks is still to be designed.
+  no catalogue, and no end of sudokus. The choice is described below.
 - **Hints**: unlimited; each fills one cell.
 - **Finishing**: a congratulation with her name ("¡Muy bien, Fermina!").
 
@@ -23,6 +23,14 @@ What Albert has chosen, newest last. The variants pages themselves are not kept.
 - **Look**: G, "Olive leaf", over the seven others: almost white, olive green, Ysabeau Office, and shapes
   with two opposite corners round, like a leaf. The sprig bears olives when a sudoku is finished.
 - **Borders**: one step darker than drawn, and also on the soft-filled buttons, to reach 3:1.
+
+## 2026-12-31: level choice
+
+- **How it is shown**: C, a full screen, over the sheet, the pad and the board: four large buttons, Fácil
+  first and tallest. One tap starts, with no question after it.
+- **Way back**: "Seguir con este", with a small picture of her game; "Ahora no" after a finished one.
+  Android's back does the same.
+- **Mark of each level**: A, leaves, from one for Fácil to four for Muy difícil.
 
 ## 2026-12-31: app icon
 
