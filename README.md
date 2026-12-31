@@ -11,7 +11,16 @@ version; installing it over an older one keeps the game under way.
 <img src="assets/install-qr.png" alt="QR code to download Ferdoku" width="240">
 
 Or open [this link](https://github.com/betorzdev/sudoku/releases/latest/download/ferdoku.apk) on the phone. It
-needs Android 7 or later. There is no iPhone version to download yet.
+needs Android 7 or later.
+
+## Put it on an iPhone
+
+Scan the code, open it in Safari and choose Share, then Add to Home Screen. From then on open it from its icon: it
+works like an app, with no connection after the first time.
+
+<img src="assets/iphone-qr.png" alt="QR code to open Ferdoku on an iPhone" width="240">
+
+Or open [this link](https://betorzdev.github.io/sudoku/).
 
 ## Development
 
