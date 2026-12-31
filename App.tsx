@@ -1,26 +1,28 @@
+import { YsabeauOffice_500Medium } from '@expo-google-fonts/ysabeau-office/500Medium';
+import { YsabeauOffice_700Bold } from '@expo-google-fonts/ysabeau-office/700Bold';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { strings } from './src/strings.ts';
+import { GameScreen } from './src/components/GameScreen.tsx';
 import { theme } from './src/theme.ts';
 
 export default function App() {
+  const [loaded, error] = useFonts({
+    [theme.font.bold]: YsabeauOffice_700Bold,
+    [theme.font.medium]: YsabeauOffice_500Medium,
+  });
+
   return (
-    <View style={styles.screen}>
-      <Text accessibilityRole="header" style={styles.title}>
-        {strings.appName}
-      </Text>
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
       <StatusBar style="dark" />
-    </View>
+      {/* Nothing is written before the font is there; if it fails, the system's one will do. */}
+      <View style={styles.app}>{(loaded || error) && <GameScreen />}</View>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.color.background,
-  },
-  title: { color: theme.color.text, fontSize: theme.fontSize.title },
+  app: { flex: 1, backgroundColor: theme.color.background },
 });

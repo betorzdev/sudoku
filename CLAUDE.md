@@ -14,6 +14,8 @@ add its packages with `npx expo install`.
   on Linux, so there is no iOS simulator: iOS is seen on an iPhone and built in the cloud.
 - **The puzzle logic is kept apart from the interface**, in `src/engine/`, so its tests run with no device.
   Every puzzle has exactly one solution, and a test proves it. No level needs notes or guesses.
+- **What the screen decides is kept apart from the components**: `src/screen/` says how each cell looks, what
+  the line above the board says and where everything fits, with tests; `src/components/` only draws it.
 - **The game is saved on the phone after every move**, with nothing to save or confirm: `src/useGame.ts`
   owns it, `src/storage/` reads and writes it. If the saved shape changes, raise its `VERSION`.
 - **Every colour, size and spacing value comes from `src/theme.ts`.** No loose values.
