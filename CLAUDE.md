@@ -38,6 +38,8 @@ add its packages with `npx expo install`.
   header). The app itself is seen on a phone.
 - `tools/phone.sh`: builds the Android app and installs it on the phone plugged in, over the one it had.
   The JDK and the Android SDK live in `~/Android`, `adb` in `~/Android/Sdk/platform-tools`.
+- `node tools/icons.js`: makes the icon and splash PNGs from `assets/icon.svg`. Change the drawing there, never
+  the PNGs.
 - Albert's Android is a Galaxy S23 Ultra, USB debugging on, with three-button navigation. It locks by PIN after
   a minute: ask for it to be unlocked. **Every new version merged into `dev` gets installed on it.**
 

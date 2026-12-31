@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <!-- The app's icon, and the only place to change it: "node tools/icons.js" makes the PNGs of this folder.
+       It is drawn on Android's adaptive canvas: masks show the middle 72, and nothing that matters leaves the
+       circle of radius 33. The script shows one layer at a time, by its id; opened as it is, the file shows the icon.
+       The colours are those of src/theme.ts. The digits are Ysabeau Office 900, as outlines 1000 tall. -->
+  <defs>
+    <path id="d2" d="M-336 360Q-266 284 -196 213Q-125 143 -67 75Q-9 8 27 -56Q62 -120 62 -181Q62 -236 39 -265Q15 -294 -26 -294Q-63 -294 -103 -267Q-142 -241 -167 -178L-341 -248Q-287 -377 -192 -438Q-98 -500 21 -500Q117 -500 184 -464Q252 -429 287 -367Q321 -305 321 -227Q321 -122 263 -17Q205 88 108 192Q12 296 -102 397L-99 299L341 280V500H-301Z"/>
+    <path id="d4" d="M266 -485 269 500H43L44 -287L108 -301L-189 194L-230 99H363V296H-281L-363 128L39 -500Z"/>
+    <path id="d5" d="M-272 44 -239 -485 294 -500V-276H-183L-33 -375L-48 -68ZM-237 239Q-204 264 -165 276Q-126 288 -88 288Q-18 288 23 257Q64 225 64 172Q64 105 -1 70Q-65 36 -180 36Q-192 36 -209 37Q-226 38 -243 39Q-260 40 -272 44L-210 -113Q-181 -118 -136 -121Q-91 -124 -48 -124Q133 -124 231 -53Q329 19 329 167Q329 263 286 338Q242 414 161 457Q81 500 -30 500Q-118 500 -195 471Q-272 441 -329 391Z"/>
+    <path id="d7" d="M2 500H-282L40 -322L174 -265H-345L-317 -500H345Z"/>
+    <path id="d9" d="M-100 113Q-181 113 -235 76Q-289 40 -317 -24Q-345 -87 -345 -167Q-345 -265 -301 -340Q-256 -415 -177 -457Q-99 -500 2 -500Q106 -500 183 -455Q260 -409 303 -324Q345 -239 345 -117Q345 -41 326 40Q306 121 263 198Q220 274 151 338Q82 402 -17 444Q-116 487 -248 500L-289 321Q-193 302 -126 271Q-59 239 -16 198Q27 157 51 109Q75 61 84 7Q93 -46 93 -101Q94 -176 84 -227Q74 -278 51 -305Q29 -331 -11 -331Q-61 -331 -78 -291Q-94 -251 -93 -187Q-92 -139 -82 -106Q-72 -73 -50 -56Q-29 -39 5 -39Q41 -39 79 -57Q117 -76 148 -114L191 -47Q158 -3 115 33Q72 69 19 91Q-34 113 -100 113Z"/>
+    <path id="box" d="M42.25 29.25H74.75a4 4 0 0 1 4 4V65.75a13 13 0 0 1 -13 13H33.25a4 4 0 0 1 -4 -4V42.25a13 13 0 0 1 13 -13Z"/>
+    <path id="lines" fill="none" d="M45.75 29.25V78.75M29.25 45.75H78.75M62.25 29.25V78.75M29.25 62.25H78.75"/>
+    <path id="chosen" d="M52.25 45.75H60.75a1.5 1.5 0 0 1 1.5 1.5V55.75a6.5 6.5 0 0 1 -6.5 6.5H47.25a1.5 1.5 0 0 1 -1.5 -1.5V52.25a6.5 6.5 0 0 1 6.5 -6.5Z"/>
+    <g id="given"><use href="#d4" transform="translate(37.5 37.5) scale(.0125)"/><use href="#d9" transform="translate(70.5 37.5) scale(.0125)"/><use href="#d2" transform="translate(37.5 70.5) scale(.0125)"/><use href="#d7" transform="translate(54 70.5) scale(.0125)"/></g>
+    <g id="hers"><use href="#d5" transform="translate(54 54) scale(.0125)"/></g>
+    <mask id="holes" maskUnits="userSpaceOnUse" x="0" y="0" width="108" height="108">
+      <use href="#box" fill="#fff"/>
+      <use href="#lines" stroke="#000" stroke-width="1.7"/>
+      <use href="#given"/>
+      <!-- The whole cell: the leaf would leave two specks in its round corners. -->
+      <rect x="45.75" y="45.75" width="16.5" height="16.5"/>
+    </mask>
+  </defs>
+
+  <rect id="ground" width="108" height="108" fill="#4c6a2c"/>
+  <!-- The splash has no ground: the box gets a frame with the same outline. -->
+  <path id="frame" display="none" fill="#4c6a2c" d="M42 26H75.5a6.5 6.5 0 0 1 6.5 6.5V66a16 16 0 0 1 -16 16H32.5a6.5 6.5 0 0 1 -6.5 -6.5V42a16 16 0 0 1 16 -16Z"/>
+  <g id="art" transform="translate(54 54) scale(.99) translate(-54 -54)">
+    <use href="#box" fill="#fff"/>
+    <use href="#lines" stroke="#8a9875" stroke-width="1.5"/>
+    <use href="#chosen" fill="#4c6a2c"/>
+    <use href="#given" fill="#2b3324"/>
+    <use href="#hers" fill="#fff"/>
+  </g>
+  <!-- Android's themed icon: only the shape counts, the phone colours it. -->
+  <g id="monochrome" display="none" transform="translate(54 54) scale(.99) translate(-54 -54)">
+    <rect width="108" height="108" mask="url(#holes)"/>
+    <use href="#hers"/>
+  </g>
+</svg>
