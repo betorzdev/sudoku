@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { conflicts, hint, hintCell, isFinished, place, startGame, undo } from './game.ts';
+import {
+  conflicts,
+  finishedDigits,
+  hint,
+  hintCell,
+  isFinished,
+  place,
+  startGame,
+  undo,
+} from './game.ts';
 import { generatePuzzle, LEVEL_RULES, LEVELS } from './generate.ts';
 import { parseGrid, PEERS } from './grid.ts';
 import { seededRandom } from './random.ts';
@@ -85,6 +94,32 @@ test('hints alone finish any board, even one full of mistakes', () => {
   for (let i = 0; i < empties.length; i++) game = hint(game, null);
   assert.ok(isFinished(game));
   assert.equal(hintCell(game, null), null);
+});
+
+test('a digit is finished with its nine right, and only then', () => {
+  const digit = puzzle.solution[empties[0]];
+  const isDone = (game: Parameters<typeof finishedDigits>[0]) =>
+    finishedDigits(game).includes(digit);
+  const [last, ...rest] = empties.filter((cell) => puzzle.solution[cell] === digit);
+  const eight = rest.reduce((game, cell) => place(game, cell, digit), startGame(puzzle));
+  assert.equal(isDone(eight), false);
+
+  const elsewhere = empties.find((cell) => puzzle.solution[cell] !== digit)!;
+  const eightAndWrong = place(eight, elsewhere, digit);
+  assert.equal(eightAndWrong.board.filter((d) => d === digit).length, 9);
+  assert.equal(isDone(eightAndWrong), false);
+
+  const nine = place(eight, last, digit);
+  assert.equal(isDone(nine), true);
+  assert.equal(isDone(hint(eight, last)), true, 'a hint finishes it too');
+  assert.equal(isDone(undo(nine)), false);
+  assert.equal(isDone(place(nine, last, 0)), false, 'erased');
+  assert.equal(isDone(place(eightAndWrong, last, digit)), true, 'nine right, one more wrong');
+});
+
+test('a finished board has its nine digits finished', () => {
+  const done = empties.reduce((g, cell) => place(g, cell, puzzle.solution[cell]), startGame(puzzle));
+  assert.deepEqual(finishedDigits(done), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
 });
 
 test('a game survives being saved', () => {

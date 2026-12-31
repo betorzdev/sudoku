@@ -14,6 +14,7 @@ export const strings = {
   pickCell: 'Toca una casilla',
   fixedDigit: 'Este número es fijo',
   wrongDigit: (digit: number) => `El ${digit} no va aquí`,
+  finishedDigit: (digit: number) => `El ${digit} ya está`,
   hinted: (digit: number) => `Aquí va un ${digit}`,
   wrongLeft: (count: number) => (count === 1 ? 'Hay un número mal' : `Hay ${count} números mal`),
 
@@ -22,6 +23,7 @@ export const strings = {
   cellFixed: 'fijo',
   cellWrong: 'no va aquí',
   key: (digit: number) => `Poner un ${digit}`,
+  keyFinished: (digit: number) => `Poner un ${digit}, ya están todos`,
 
   askLevel: '¿Cómo lo quieres?',
   levels: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil', expert: 'Muy difícil' },

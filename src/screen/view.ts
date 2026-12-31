@@ -1,4 +1,4 @@
-import { type Game, isFinished, isGiven } from '../engine/game.ts';
+import { finishedDigits, type Game, isFinished, isGiven } from '../engine/game.ts';
 import { boxOf, columnOf, PEERS, rowOf } from '../engine/grid.ts';
 import { strings } from '../strings.ts';
 
@@ -6,7 +6,7 @@ import { strings } from '../strings.ts';
 export type Mark = 'none' | 'related' | 'same' | 'selected';
 export type CellView = { digit: number; given: boolean; wrong: boolean; mark: Mark };
 /** What the last tap did, when the board alone doesn't say it. */
-export type Note = 'fixed' | 'hint' | null;
+export type Note = 'fixed' | 'hint' | { finishedDigit: number } | null;
 
 const isWrong = (game: Game, cell: number) =>
   game.board[cell] !== 0 && game.board[cell] !== game.puzzle.solution[cell];
@@ -28,10 +28,20 @@ export const viewCells = (game: Game, selected: number | null): CellView[] =>
     mark: markOf(game, selected, cell),
   }));
 
+/**
+ * Why a key writes nothing in the chosen cell, or null if it does. That its digit is finished comes
+ * first, whatever is chosen: it is about the key she has just tapped. Erasing is digit 0.
+ */
+export function refusal(game: Game, selected: number | null, digit: number): Note {
+  if (finishedDigits(game).includes(digit)) return { finishedDigit: digit };
+  return selected !== null && isGiven(game, selected) ? 'fixed' : null;
+}
+
 /** The line above the board, or null when there is nothing to say. */
 export function messageFor(game: Game, selected: number | null, note: Note): string | null {
   if (isFinished(game)) return null;
   if (note === 'fixed') return strings.fixedDigit;
+  if (note !== null && note !== 'hint') return strings.finishedDigit(note.finishedDigit);
   if (selected !== null && note === 'hint') return strings.hinted(game.board[selected]);
   if (selected !== null && isWrong(game, selected)) return strings.wrongDigit(game.board[selected]);
   if (!game.board.includes(0)) {

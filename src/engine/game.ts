@@ -1,5 +1,5 @@
 import type { Puzzle } from './generate.ts';
-import { type Grid, PEERS } from './grid.ts';
+import { DIGITS, type Grid, PEERS } from './grid.ts';
 import { nextStep } from './solve.ts';
 
 /** Plain data, so it can be saved as JSON after every move. */
@@ -58,6 +58,10 @@ export const conflicts = (board: Grid): number[] =>
   board.flatMap((digit, cell) =>
     digit !== 0 && PEERS[cell].some((peer) => board[peer] === digit) ? [cell] : [],
   );
+
+/** The digits whose nine cells are right. A wrong one doesn't count. */
+export const finishedDigits = ({ board, puzzle }: Game): number[] =>
+  DIGITS.filter((digit) => puzzle.solution.every((s, cell) => s !== digit || board[cell] === s));
 
 export const isFinished = (game: Game) =>
   game.board.every((digit, cell) => digit === game.puzzle.solution[cell]);

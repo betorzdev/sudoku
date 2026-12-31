@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { type HostInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaFrame, useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { isFinished, isGiven } from '../engine/game.ts';
+import { finishedDigits, isFinished } from '../engine/game.ts';
 import type { Level } from '../engine/generate.ts';
 import { layOut } from '../screen/layout.ts';
 import { layOutLevels } from '../screen/levels.ts';
-import { messageFor, type Note, viewCells } from '../screen/view.ts';
+import { messageFor, type Note, refusal, viewCells } from '../screen/view.ts';
 import { theme } from '../theme.ts';
 import { useGame } from '../useGame.ts';
 import type { Action } from './ActionIcon.tsx';
@@ -47,9 +47,9 @@ export function GameScreen() {
 
   /** With 0 it empties the cell. */
   const write = (digit: number) => {
-    if (selected === null) return;
-    if (isGiven(game, selected)) return setNote('fixed');
-    setNote(null);
+    const why = refusal(game, selected, digit);
+    setNote(why);
+    if (why || selected === null) return;
     if (digit === 0) erase(selected);
     else place(selected, digit);
   };
@@ -110,7 +110,12 @@ export function GameScreen() {
           <Finished layout={layout} onNewGame={chooseLevel} buttonRef={newButton} />
         ) : (
           <View style={{ marginTop: layout.abovePad }}>
-            <Pad layout={layout} onDigit={write} onAction={(action) => act[action]()} />
+            <Pad
+              layout={layout}
+              finished={finishedDigits(game)}
+              onDigit={write}
+              onAction={(action) => act[action]()}
+            />
           </View>
         )}
       </View>
