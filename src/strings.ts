@@ -1,4 +1,4 @@
 // Every string the player sees.
 export const strings = {
-  appName: 'Sudoku',
+  appName: 'Ferdoku',
 } as const;

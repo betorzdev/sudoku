@@ -1,9 +1,9 @@
-# Sudoku: project instructions
+# Ferdoku: project instructions
 
-A sudoku app for phones, Android and iOS, **made for an elderly person: simplicity comes first**. Expo and
-TypeScript. `npm start` (open it with Expo Go), `npm test`, `npm run typecheck`. Expo changes with every
-release: read `https://docs.expo.dev/llms.txt` before using one of its APIs, and add its packages with
-`npx expo install`.
+**Ferdoku**, a sudoku app for phones, Android and iOS, made for Fermina, Albert's grandmother: **simplicity
+comes first**. Expo and TypeScript. `npm start` (open it with Expo Go), `npm test`, `npm run typecheck`.
+Expo changes with every release: read `https://docs.expo.dev/llms.txt` before using one of its APIs, and
+add its packages with `npx expo install`.
 
 ## Rules
 
