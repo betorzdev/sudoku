@@ -38,12 +38,15 @@ add its packages with `npx expo install`.
 
 - `node tools/drive.js`: screenshots of the design variants pages in headless Chrome (options in its
   header). The app itself is seen on a phone.
-- `tools/phone.sh`: builds the Android app and installs it on the phone plugged in, over the one it had.
+- `tools/release.sh`: builds the Android app, signs it and installs it on the phone plugged in, over the one it
+  had. With `--publish`, from an up to date `dev`, it also makes the GitHub release that the README's QR opens.
+  The signing key is in `~/Android/ferdoku-signing`, never in the repo: losing it means no more updates.
   The JDK and the Android SDK live in `~/Android`, `adb` in `~/Android/Sdk/platform-tools`.
 - `node tools/icons.js`: makes the icon and splash PNGs from `assets/icon.svg`. Change the drawing there, never
   the PNGs.
 - Albert's Android is a Galaxy S23 Ultra, USB debugging on, with three-button navigation. It locks by PIN after
-  a minute: ask for it to be unlocked. **Every new version merged into `dev` gets installed on it.**
+  a minute: ask for it to be unlocked. **Every new version of the app merged into `dev`
+  is published and installed on it.**
 
 ## When you finish
 
