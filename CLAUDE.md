@@ -36,8 +36,10 @@ add its packages with `npx expo install`.
 
 - `node tools/drive.js`: screenshots of the design variants pages in headless Chrome (options in its
   header). The app itself is seen on a phone.
-- Albert's Android is a Galaxy S23 Ultra, USB debugging on; `adb` isn't installed (Google's
-  platform-tools zip in the scratchpad works). It locks by PIN after a minute: ask for it to be unlocked.
+- `tools/phone.sh`: builds the Android app and installs it on the phone plugged in, over the one it had.
+  The JDK and the Android SDK live in `~/Android`, `adb` in `~/Android/Sdk/platform-tools`.
+- Albert's Android is a Galaxy S23 Ultra, USB debugging on, with three-button navigation. It locks by PIN after
+  a minute: ask for it to be unlocked. **Every new version merged into `dev` gets installed on it.**
 
 ## When you finish
 
