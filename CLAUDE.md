@@ -14,6 +14,8 @@ release: read `https://docs.expo.dev/llms.txt` before using one of its APIs, and
   on Linux, so there is no iOS simulator: iOS is seen on an iPhone and built in the cloud.
 - **The puzzle logic is kept apart from the interface**, in `src/engine/`, so its tests run with no device.
   Every puzzle has exactly one solution, and a test proves it. No level needs notes or guesses.
+- **The game is saved on the phone after every move**, with nothing to save or confirm: `src/useGame.ts`
+  owns it, `src/storage/` reads and writes it. If the saved shape changes, raise its `VERSION`.
 - **Every colour, size and spacing value comes from `src/theme.ts`.** No loose values.
 - **Every visible string goes through `src/strings.ts`**, never written inside a component.
 - **Accessibility**: text at 4.5:1, control borders at 3:1; colour is never the only signal; touch
