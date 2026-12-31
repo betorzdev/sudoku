@@ -42,6 +42,10 @@ add its packages with `npx expo install`.
   had. With `--publish`, from an up to date `dev`, it also makes the GitHub release that the README's QR opens.
   The signing key is in `~/Android/ferdoku-signing`, never in the repo: losing it means no more updates.
   The JDK and the Android SDK live in `~/Android`, `adb` in `~/Android/Sdk/platform-tools`.
+- `tools/web.sh`: builds the web version, for an iPhone without the App Store, and publishes it from an up to date
+  `dev` to the `gh-pages` branch (https://betorzdev.github.io/sudoku/). `--build` only builds it, in `dist/web`.
+  It is the same app: what a browser does another way is in a `.web.ts` file beside the usual one, imported
+  without its extension, and the page itself in `public/`.
 - `node tools/icons.js`: makes the icon and splash PNGs from `assets/icon.svg`. Change the drawing there, never
   the PNGs.
 - Albert's Android is a Galaxy S23 Ultra, USB debugging on, with three-button navigation. It locks by PIN after

@@ -47,6 +47,11 @@ What Albert has chosen, newest last. The variants pages themselves are not kept.
   the digit, which keeps its size and place. A wrong digit doesn't count; erasing or undoing brings the key back.
 - **Tapping it** writes nothing, and the line above the board says "El 5 ya está", whatever cell is chosen.
 
+## 2026-12-31: iPhone
+
+- **How it gets there**: a web version, opened in Safari and added to the home screen, free and without the App
+  Store. It is the same app and looks the same; a new version arrives by itself, with no notice.
+
 ## For a later version
 
 - **Family photos**: one appears on finishing a sudoku.

@@ -1,9 +1,10 @@
 import { type Ref, useEffect } from 'react';
-import { AccessibilityInfo, type HostInstance, Pressable, StyleSheet, View } from 'react-native';
+import { type HostInstance, Pressable, StyleSheet, View } from 'react-native';
 
 import type { Layout } from '../screen/layout.ts';
 import { strings } from '../strings.ts';
 import { leafCorners, theme } from '../theme.ts';
+import { announce } from './announce';
 import { Sprig } from './Sprig.tsx';
 import { Word } from './Word.tsx';
 
@@ -11,7 +12,7 @@ type Props = { layout: Layout; onNewGame: () => void; buttonRef: Ref<HostInstanc
 
 /** Takes the place of the pad once the sudoku is right. */
 export function Finished({ layout, onNewGame, buttonRef }: Props) {
-  useEffect(() => AccessibilityInfo.announceForAccessibility(strings.praiseSpoken), []);
+  useEffect(() => announce(strings.praiseSpoken), []);
 
   const size = theme.fontSize.praise[layout.form];
   return (

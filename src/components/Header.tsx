@@ -1,9 +1,10 @@
 import { type Ref, useEffect } from 'react';
-import { AccessibilityInfo, type HostInstance, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { type HostInstance, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import type { Layout } from '../screen/layout.ts';
 import { strings } from '../strings.ts';
 import { leafCorners, theme } from '../theme.ts';
+import { announce } from './announce';
 import { HeaderLine } from './HeaderLine.tsx';
 import { Word } from './Word.tsx';
 
@@ -21,9 +22,9 @@ export function Header(props: Props) {
   const { layout, message, finished, onNewGame, lineRef, buttonRef } = props;
   const { form, header, board } = layout;
 
-  // Android reads the live region below; iOS has none, so it is told.
+  // Android reads the live region below; iOS has none and a browser misses it, so they are told.
   useEffect(() => {
-    if (message && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(message);
+    if (message && Platform.OS !== 'android') announce(message);
   }, [message]);
 
   return (
@@ -31,7 +32,7 @@ export function Header(props: Props) {
       <Word
         ref={lineRef}
         accessibilityRole={message ? 'text' : 'header'}
-        accessibilityLiveRegion={message ? 'polite' : 'none'}
+        accessibilityLiveRegion={message && Platform.OS === 'android' ? 'polite' : 'none'}
         style={[styles.message, { fontSize: theme.fontSize[message ? 'message' : 'name'][form] }]}
       >
         {message ?? strings.appName}

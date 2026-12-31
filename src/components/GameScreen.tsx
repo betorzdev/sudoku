@@ -12,7 +12,7 @@ import { useGame } from '../useGame.ts';
 import type { Action } from './ActionIcon.tsx';
 import { Board } from './Board.tsx';
 import { Finished } from './Finished.tsx';
-import { focusOn } from './focusOn.ts';
+import { focusOn } from './focusOn';
 import { Header } from './Header.tsx';
 import { LevelChoice } from './LevelChoice.tsx';
 import { Pad } from './Pad.tsx';
