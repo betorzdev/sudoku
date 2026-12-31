@@ -29,6 +29,8 @@ export const theme = {
     mainButton: 19,
     /** Digits fill their place, so they follow it instead of the phone's font size. */
     digitPerCell: 0.88,
+    /** How far below the middle of its line the font draws a digit. */
+    digitDrop: 0.0535,
     keyPerHeight: 0.62,
     keyMax: 44,
     /** How far words follow a larger system font. */

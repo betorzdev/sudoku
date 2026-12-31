@@ -1,8 +1,9 @@
 import { memo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { cellLabel, type CellView } from '../screen/view.ts';
 import { leafCorners, theme } from '../theme.ts';
+import { Digit } from './Digit.tsx';
 
 type Props = CellView & { cell: number; size: number; onPress: (cell: number) => void };
 
@@ -20,18 +21,16 @@ export const Cell = memo(function Cell({ cell, size, onPress, ...view }: Props) 
     >
       <View style={[styles.mark, styles[mark], wrong && styles.wrong]}>
         {digit !== 0 && (
-          <Text
-            allowFontScaling={false}
+          <Digit
+            size={size * theme.fontSize.digitPerCell}
             style={[
-              styles.digit,
-              { fontSize: size * theme.fontSize.digitPerCell },
-              !given && styles.own,
+              given ? styles.given : styles.own,
               chosen && styles.onAccent,
               wrong && styles.wrongDigit,
             ]}
           >
             {digit}
-          </Text>
+          </Digit>
         )}
         {wrong && <View style={[styles.strike, { width: size * theme.size.strike.width }]} />}
       </View>
@@ -58,8 +57,8 @@ const styles = StyleSheet.create({
     borderColor: color.wrong,
     ...leafCorners(leaf.selected),
   },
-  digit: { color: color.ink, fontFamily: font.bold, includeFontPadding: false },
-  own: { color: color.accent, fontFamily: font.medium },
+  given: { fontFamily: font.bold },
+  own: { color: color.accent },
   onAccent: { color: color.onAccent },
   wrongDigit: { color: color.wrong },
   strike: {

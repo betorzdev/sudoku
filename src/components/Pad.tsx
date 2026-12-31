@@ -1,9 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Layout } from '../screen/layout.ts';
 import { strings } from '../strings.ts';
 import { leafCorners, theme } from '../theme.ts';
 import { type Action, ActionIcon } from './ActionIcon.tsx';
+import { Digit } from './Digit.tsx';
 import { Word } from './Word.tsx';
 
 type Props = {
@@ -37,9 +38,7 @@ export function Pad({ layout, onDigit, onAction }: Props) {
                 pressed && styles.pressed,
               ]}
             >
-              <Text allowFontScaling={false} style={[styles.digit, { fontSize: keyFont }]}>
-                {digit}
-              </Text>
+              <Digit size={keyFont}>{digit}</Digit>
             </Pressable>
           ))}
           <Pressable
@@ -63,7 +62,7 @@ export function Pad({ layout, onDigit, onAction }: Props) {
   );
 }
 
-const { color, font, fontSize, leaf, size, space } = theme;
+const { color, fontSize, leaf, size, space } = theme;
 
 const styles = StyleSheet.create({
   line: { flexDirection: 'row' },
@@ -83,6 +82,5 @@ const styles = StyleSheet.create({
   },
   stacked: { flexDirection: 'column', gap: space.iconStacked },
   pressed: { backgroundColor: color.leaf },
-  digit: { color: color.ink, fontFamily: font.medium, includeFontPadding: false },
   word: { flexShrink: 1, fontSize: fontSize.button },
 });
