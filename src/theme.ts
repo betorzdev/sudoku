@@ -1,5 +1,100 @@
-// Every colour, size and spacing value of the app. Provisional until the first design round.
+// Every colour, size and spacing value of the app: look "Olive leaf" (design/decisions.md).
 export const theme = {
-  color: { background: '#ffffff', text: '#111111' },
-  fontSize: { title: 40 },
+  color: {
+    background: '#fafbf7',
+    surface: '#ffffff',
+    ink: '#2b3324',
+    /** Her digits, the chosen cell and the main button. */
+    accent: '#4c6a2c',
+    onAccent: '#ffffff',
+    /** Row, column and box of the chosen cell. */
+    related: '#f3f6ec',
+    /** Digits equal to the chosen one, and a key while it is pressed. */
+    leaf: '#dfe9cd',
+    action: '#ebf0e0',
+    /** Cell lines and control borders: 3:1 on every surface above. */
+    line: '#7a8864',
+    boxLine: '#64764c',
+    wrong: '#ad2b23',
+    wrongSurface: '#fbe9e5',
+  },
+  /** Keys are font names as loaded in App.tsx: weight comes from the font, never from fontWeight. */
+  font: { bold: 'YsabeauOffice_700Bold', medium: 'YsabeauOffice_500Medium' },
+  fontSize: {
+    name: { compact: 23, tall: 28 },
+    message: { compact: 21, tall: 25 },
+    praise: { compact: 28, tall: 34 },
+    praiseLine: 1.15,
+    button: 17,
+    mainButton: 19,
+    /** Digits fill their place, so they follow it instead of the phone's font size. */
+    digitPerCell: 0.88,
+    keyPerHeight: 0.62,
+    keyMax: 44,
+    /** How far words follow a larger system font. */
+    maxScale: 1.3,
+    /** How far a word may shrink to stay in its button. */
+    minFit: 0.6,
+  },
+  size: {
+    touch: 48,
+    keyMax: 74,
+    /** Share of the pad's width that goes to the actions, in keys. */
+    actionPerKey: 1.65,
+    header: { compact: 50, tall: 76 },
+    /** Usable height from which a phone counts as tall. */
+    tallFrom: 700,
+    newButton: 38,
+    mainButton: 56,
+    icon: 20,
+    iconStroke: 1.9,
+    /** Below these an action has no room for its icon above, or beside, a larger word. */
+    actionInline: 125,
+    actionStacked: 52,
+    sprig: { compact: 50, tall: 62, finished: 170 },
+    /** On the 92 units a sprig is drawn in. */
+    sprigStroke: { compact: 1.7, tall: 1.7, finished: 1.1 },
+    cellLine: 1,
+    boxLine: 2,
+    frame: 1.5,
+    border: 1,
+    wrongBorder: 2,
+    strike: { width: 0.64, height: 2, angle: '-38deg' },
+  },
+  space: {
+    side: { compact: 12, tall: 16 },
+    key: { compact: 8, tall: 10 },
+    /** Free height kept around the board and the pad. */
+    around: { least: 14, compact: 26, tall: 80 },
+    /** Shares of the free height; what is left goes under the pad. */
+    aboveBoard: { compact: 0.15, tall: 0.1 },
+    abovePad: { compact: 0.52, tall: 0.5 },
+    headerGap: 10,
+    sprigGap: 6,
+    sprigRise: 6,
+    icon: 7,
+    iconStacked: 1,
+    actionSide: 5,
+    newSide: 14,
+    mainSide: 34,
+    finished: 18,
+    /** Gap between a cell's edge and its mark. */
+    mark: { selected: 1, wrong: 2, same: 3 },
+  },
+  /** Two opposite corners round and two almost square: the outline of a leaf. */
+  leaf: {
+    board: [20, 5],
+    key: [20, 5],
+    newButton: [15, 4],
+    mainButton: [26, 6],
+    selected: [16, 3],
+    same: [14, 3],
+  },
 } as const;
+
+export const leafCorners = ([round, square]: readonly [number, number]) => ({
+  borderTopLeftRadius: round,
+  borderTopRightRadius: square,
+  borderBottomRightRadius: round,
+  borderBottomLeftRadius: square,
+});

@@ -5,8 +5,8 @@ What Albert has chosen, newest last. The variants pages themselves are not kept.
 ## 2026-12-31: features
 
 - **Opening**: straight on the game where it was left, no menu. A visible button starts another one.
-- **Levels**: four, with the easy ones first: many easy, quite a few medium, some hard, a few very hard.
-  How that shows on screen is still to be designed.
+- **Levels**: four, easy ones first. She taps "Nuevo" and picks the difficulty she wants at that moment:
+  no catalogue, and no end of sudokus. How the choice looks is still to be designed.
 - **Hints**: unlimited; each fills one cell.
 - **Finishing**: a congratulation with her name ("¡Muy bien, Fermina!").
 
@@ -17,6 +17,12 @@ What Albert has chosen, newest last. The variants pages themselves are not kept.
 - **Pencil notes**: none.
 - **Look**: the three drawn (house plate, card table, kitchen calendar) were turned down as ugly. A second
   round has more options, some of them clean and white.
+
+## 2026-12-31: game screen, round 2
+
+- **Look**: G, "Olive leaf", over the seven others: almost white, olive green, Ysabeau Office, and shapes
+  with two opposite corners round, like a leaf. The sprig bears olives when a sudoku is finished.
+- **Borders**: one step darker than drawn, and also on the soft-filled buttons, to reach 3:1.
 
 ## For a later version
 
