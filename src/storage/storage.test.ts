@@ -56,7 +56,7 @@ test('an incoherent game is no saved game', () => {
   const broken: Record<string, object> = {
     'no puzzle': { ...played, puzzle: null },
     'no moves': { ...played, moves: undefined },
-    'unknown level': { ...played, puzzle: { ...puzzle, level: 'expert' } },
+    'unknown level': { ...played, puzzle: { ...puzzle, level: 'unknown' } },
     'short board': { ...played, board: played.board.slice(1) },
     'digit out of range': { ...played, board: set(played.board, empties[0], 10) },
     'not a digit': { ...played, board: set(played.board, empties[0], '5') },

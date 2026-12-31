@@ -23,6 +23,8 @@ add its packages with `npx expo install`.
   VoiceOver; nothing under the notch or the gesture bar.
 - **The repo is in English**: code, comments, docs and commits.
 
+`design/decisions.md` holds what has been chosen and what waits for a later version.
+
 ## Taste (Albert's, from his other projects)
 
 - Not the look of an AI template, and not boring either: an identity of its own.

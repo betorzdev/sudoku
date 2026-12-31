@@ -2,15 +2,16 @@ import { CELLS, type Grid } from './grid.ts';
 import { type Random, shuffled } from './random.ts';
 import { findSolutions, type Skill, solvableBySteps } from './solve.ts';
 
-export const LEVELS = ['easy', 'medium', 'hard'] as const;
+export const LEVELS = ['easy', 'medium', 'hard', 'expert'] as const;
 export type Level = (typeof LEVELS)[number];
 export type Puzzle = { level: Level; givens: Grid; solution: Grid };
 
-/** No level asks for notes or guesses, not even the hard one. */
+/** No level asks for notes or guesses, not even the expert one. */
 export const LEVEL_RULES: Record<Level, { givens: number; hardest: Skill }> = {
   easy: { givens: 44, hardest: 'box' },
   medium: { givens: 36, hardest: 'line' },
   hard: { givens: 30, hardest: 'cell' },
+  expert: { givens: 26, hardest: 'cell' },
 };
 
 /**
