@@ -21,7 +21,8 @@ const OLIVES = [
   [56, 29.5, 2.7, 3.6],
 ] as const;
 
-const leaf = (l: number) =>
+/** A leaf lying along the x axis, l long. */
+export const leafPath = (l: number) =>
   `M0 0C${l * 0.25} ${-l * 0.26} ${l * 0.72} ${-l * 0.24} ${l} 0` +
   `C${l * 0.72} ${l * 0.16} ${l * 0.25} ${l * 0.18} 0 0Z`;
 
@@ -43,7 +44,7 @@ export function Sprig({ size, olives }: Props) {
         {LEAVES.map(([x, y, angle, length]) => (
           <Path
             key={x}
-            d={leaf(length)}
+            d={leafPath(length)}
             fill={fill}
             transform={`translate(${x} ${y}) rotate(${angle})`}
           />

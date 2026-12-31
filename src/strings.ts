@@ -23,8 +23,10 @@ export const strings = {
   cellWrong: 'no va aquí',
   key: (digit: number) => `Poner un ${digit}`,
 
-  replaceTitle: '¿Empezar otro sudoku?',
-  replaceBody: 'El que tienes a medias se borrará.',
-  replaceNo: 'Seguir con este',
-  replaceYes: 'Empezar otro',
+  askLevel: '¿Cómo lo quieres?',
+  levels: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil', expert: 'Muy difícil' },
+  preparing: 'Preparando…',
+  keepGame: 'Seguir con este',
+  keepGameLabel: 'Seguir con este sudoku',
+  notNow: 'Ahora no',
 } as const;

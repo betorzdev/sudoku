@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
-import { AccessibilityInfo, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { type Ref, useEffect } from 'react';
+import { AccessibilityInfo, type HostInstance, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import type { Layout } from '../screen/layout.ts';
 import { strings } from '../strings.ts';
 import { leafCorners, theme } from '../theme.ts';
-import { Sprig } from './Sprig.tsx';
+import { HeaderLine } from './HeaderLine.tsx';
 import { Word } from './Word.tsx';
 
 type Props = {
@@ -12,10 +12,13 @@ type Props = {
   message: string | null;
   finished: boolean;
   onNewGame: () => void;
+  lineRef: Ref<HostInstance>;
+  buttonRef: Ref<HostInstance>;
 };
 
 /** The app's name, or what there is to say in its place, and the button for another sudoku. */
-export function Header({ layout, message, finished, onNewGame }: Props) {
+export function Header(props: Props) {
+  const { layout, message, finished, onNewGame, lineRef, buttonRef } = props;
   const { form, header, board } = layout;
 
   // Android reads the live region below; iOS has none, so it is told.
@@ -24,11 +27,9 @@ export function Header({ layout, message, finished, onNewGame }: Props) {
   }, [message]);
 
   return (
-    <View style={[styles.header, { width: board, height: header }]}>
-      <View style={styles.sprig}>
-        <Sprig size={form} olives={finished} />
-      </View>
+    <HeaderLine form={form} width={board} height={header} olives={finished}>
       <Word
+        ref={lineRef}
         accessibilityRole={message ? 'text' : 'header'}
         accessibilityLiveRegion={message ? 'polite' : 'none'}
         style={[styles.message, { fontSize: theme.fontSize[message ? 'message' : 'name'][form] }]}
@@ -37,6 +38,7 @@ export function Header({ layout, message, finished, onNewGame }: Props) {
       </Word>
       {!finished && (
         <Pressable
+          ref={buttonRef}
           accessibilityRole="button"
           accessibilityLabel={strings.newGameLabel}
           onPress={onNewGame}
@@ -49,15 +51,13 @@ export function Header({ layout, message, finished, onNewGame }: Props) {
           )}
         </Pressable>
       )}
-    </View>
+    </HeaderLine>
   );
 }
 
 const { color, font, fontSize, leaf, size, space } = theme;
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: space.headerGap },
-  sprig: { marginTop: -space.sprigRise, marginRight: space.sprigGap - space.headerGap },
   message: { flex: 1, fontFamily: font.bold },
   touch: { height: size.touch, justifyContent: 'center' },
   button: {
