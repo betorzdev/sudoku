@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <!-- No maximum-scale: pinching to zoom stays, for whoever needs it. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ferdoku</title>
+    <!-- The links are relative to the folder the page is served from. The colours are the background of
+         src/theme.ts, here and in manifest.json: a test compares them. -->
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Ferdoku" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <!-- Dark letters on the page's colour. "black-translucent" would write the time in white on it. -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#fafbf7" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    <style>
+      html {
+        background: #fafbf7;
+        overscroll-behavior: none;
+        /* Panning and pinching, but no zoom by double tap. */
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      /* Fixed, so that dragging a finger never moves the page. */
+      body {
+        position: fixed;
+        inset: 0;
+        height: 100%;
+        height: 100dvh;
+        margin: 0;
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        /* Only a phone on its side needs it. */
+        overflow: hidden auto;
+        overscroll-behavior: none;
+      }
+      /* A drawing never gives up its size to the word beside it: that's how it is on Android and iOS. */
+      svg {
+        flex-shrink: 0;
+      }
+      /* What a screen reader is taken to, not a control. */
+      [tabindex='-1']:focus {
+        outline: none;
+      }
+      /* With a finger, the focus ring would stay on the last button. A keyboard keeps it. */
+      @media (hover: none) {
+        :focus {
+          outline: none;
+        }
+      }
+      #announcer {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    </style>
+    <script>
+      // Offline use and updates; tools/worker.js writes sw.js when the app is built, so in development there is
+      // none. A new version is fetched on opening the app, or on coming back to it, and shows up the next time:
+      // never in the middle of a game, and with nothing to accept.
+      if ('serviceWorker' in navigator) {
+        const workers = navigator.serviceWorker;
+        let registration;
+        let controlled = Boolean(workers.controller);
+        let outdated = false;
+        workers.addEventListener('controllerchange', () => {
+          outdated = controlled;
+          controlled = true;
+        });
+        // Without a saved game (storage blocked) loading the page again would lose the one on screen.
+        const isSaved = () => {
+          try {
+            return localStorage.getItem('ferdoku:game') !== null;
+          } catch {
+            return false;
+          }
+        };
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible') return;
+          if (outdated && isSaved()) location.reload();
+          else if (registration) registration.update().catch(() => {});
+        });
+        addEventListener('load', async () => {
+          try {
+            registration = await workers.register('sw.js', { updateViaCache: 'none' });
+          } catch {
+            // It still works, only not offline.
+          }
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- src/components/announce.web.ts writes here what a screen reader has to say. -->
+    <div id="announcer" aria-live="polite"></div>
+  <script src="/sudoku/_expo/static/js/web/index-57dc4823fa646ef66057b0c2a3ad85ad.js" defer></script>
+</body>
+</html>
