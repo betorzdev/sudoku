@@ -2,7 +2,7 @@ import { YsabeauOffice_500Medium } from '@expo-google-fonts/ysabeau-office/500Me
 import { YsabeauOffice_700Bold } from '@expo-google-fonts/ysabeau-office/700Bold';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { GameScreen } from './src/components/GameScreen.tsx';
@@ -15,7 +15,10 @@ export default function App() {
   });
 
   return (
-    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+    <SafeAreaProvider
+      initialMetrics={initialWindowMetrics}
+      style={Platform.OS === 'web' && styles.phone}
+    >
       <StatusBar style="dark" />
       {/* Nothing is written before the font is there; if it fails, the system's one will do. */}
       <View style={styles.app}>{(loaded || error) && <GameScreen />}</View>
@@ -24,5 +27,7 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  /** On a computer's screen, a phone in the middle. */
+  phone: { width: '100%', alignSelf: 'center', marginVertical: 'auto', ...theme.size.browser },
   app: { flex: 1, backgroundColor: theme.color.background },
 });

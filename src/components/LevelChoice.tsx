@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { BackHandler, type HostInstance, Pressable, StyleSheet, View } from 'react-native';
+import { type HostInstance, Pressable, StyleSheet, View } from 'react-native';
 
 import type { Game } from '../engine/game.ts';
 import { type Level, LEVELS } from '../engine/generate.ts';
 import { type LevelsLayout, oneTap } from '../screen/levels.ts';
 import { strings } from '../strings.ts';
 import { leafCorners, theme } from '../theme.ts';
-import { focusOn } from './focusOn.ts';
+import { focusOn } from './focusOn';
 import { GamePicture } from './GamePicture.tsx';
 import { HeaderLine } from './HeaderLine.tsx';
 import { LevelMark } from './LevelMark.tsx';
+import { onBack as onSystemBack } from './onBack';
 import { Word } from './Word.tsx';
 
 type Props = {
@@ -39,19 +40,16 @@ export function LevelChoice({ layout, game, finished, onChoose, onBack }: Props)
 
   useEffect(() => focusOn(question), []);
 
-  // Android's back button and gesture do the same as the button below, and never close the app.
-  useEffect(() => {
-    const listener = BackHandler.addEventListener('hardwareBackPress', () => {
-      latest.current.goBack();
-      return true;
-    });
-    return () => listener.remove();
-  }, []);
+  // Android's back, or the browser's, does the same as the button below, and never closes the app.
+  useEffect(() => onSystemBack(() => latest.current.goBack()), []);
 
-  // Making the sudoku holds everything up, so what the tap did is shown first.
+  // Making the sudoku holds everything up, so what the tap did is shown first. A browser runs the
+  // first frame's callback before painting it: hence the second.
   useEffect(() => {
     if (!starting) return;
-    const frame = requestAnimationFrame(() => latest.current.onChoose(starting));
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => latest.current.onChoose(starting));
+    });
     return () => cancelAnimationFrame(frame);
   }, [starting]);
 
@@ -74,7 +72,7 @@ export function LevelChoice({ layout, game, finished, onChoose, onBack }: Props)
             <Pressable
               key={level}
               accessibilityRole="button"
-              accessibilityState={{ busy: starting === level }}
+              aria-busy={starting === level}
               onPress={() => {
                 if (taken()) setStarting(level);
               }}

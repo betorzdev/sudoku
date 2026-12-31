@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { cellLabel, type CellView } from '../screen/view.ts';
 import { leafCorners, theme } from '../theme.ts';
@@ -16,6 +16,8 @@ export const Cell = memo(function Cell({ cell, size, onPress, ...view }: Props) 
       accessibilityRole="button"
       accessibilityLabel={cellLabel(cell, view)}
       accessibilityState={{ selected: chosen }}
+      // A browser's buttons have no "selected", only this.
+      {...(Platform.OS === 'web' && { 'aria-pressed': chosen })}
       onPress={() => onPress(cell)}
       style={{ width: size, height: size }}
     >

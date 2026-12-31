@@ -1,9 +1,10 @@
-import Storage from 'expo-sqlite/kv-store';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { type Game, hint, hintCell, place, startGame, undo } from './engine/game.ts';
 import { generatePuzzle, type Level } from './engine/generate.ts';
 import { openCurrentGame } from './storage/currentGame.ts';
+// Without the extension, so that the browser gets store.web.ts.
+import { store } from './storage/store';
 
 /**
  * The game on screen, saved after every move. `game` is null while it loads, and the actions do
@@ -14,7 +15,7 @@ export function useGame() {
   const [game, setGame] = useState<Game | null>(null);
 
   useEffect(() => {
-    current.current ??= openCurrentGame(Storage);
+    current.current ??= openCurrentGame(store);
     setGame(current.current.get());
   }, []);
 

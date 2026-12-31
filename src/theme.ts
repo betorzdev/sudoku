@@ -50,6 +50,8 @@ export const theme = {
   },
   size: {
     touch: 48,
+    /** The room the app takes in a browser: at most a large phone's. On its side it scrolls, with words that fit. */
+    browser: { maxWidth: 430, maxHeight: 932, minHeight: 470 },
     keyMax: 74,
     /** Share of the pad's width that goes to the actions, in keys. */
     actionPerKey: 1.65,
