@@ -41,6 +41,12 @@ What Albert has chosen, newest last. The variants pages themselves are not kept.
   Drawn in `assets/icon.svg`.
 - **Splash**: the same box on the app's background, so that opening doesn't flash from dark to light.
 
+## 2026-12-31: finished digits
+
+- **A key whose nine digits are right**: A, at rest: it loses its outline and its white, and a check goes beside
+  the digit, which keeps its size and place. A wrong digit doesn't count; erasing or undoing brings the key back.
+- **Tapping it** writes nothing, and the line above the board says "El 5 ya está", whatever cell is chosen.
+
 ## For a later version
 
 - **Family photos**: one appears on finishing a sudoku.

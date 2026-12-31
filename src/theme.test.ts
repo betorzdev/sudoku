@@ -30,6 +30,7 @@ const surfaces = [color.background, color.surface, color.related, color.leaf, co
 test('text reaches 4.5:1', () => {
   check(4.5, color.ink, surfaces);
   check(4.5, color.accent, [color.surface, color.related, color.leaf]);
+  check(4.5, color.atRest, [color.background]);
   check(4.5, color.wrong, [color.wrongSurface]);
   check(4.5, color.onAccent, [color.accent, color.boxLine]);
 });

@@ -12,6 +12,8 @@ export const theme = {
     /** Digits equal to the chosen one, and a key while it is pressed. */
     leaf: '#dfe9cd',
     action: '#ebf0e0',
+    /** The digit of a key at rest, straight on the background. */
+    atRest: '#5c6a4a',
     /** Cell lines and control borders: 3:1 on every surface above. */
     line: '#7a8864',
     boxLine: '#64764c',
@@ -58,6 +60,9 @@ export const theme = {
     mainButton: 56,
     icon: 20,
     iconStroke: 1.9,
+    /** The check on the key of a finished digit. Its line is on the 20 units it is drawn in. */
+    check: { compact: 18, tall: 22 },
+    checkStroke: 2.6,
     /** Below these an action has no room for its icon above, or beside, a larger word. */
     actionInline: 125,
     actionStacked: 52,
@@ -97,6 +102,9 @@ export const theme = {
     icon: 7,
     iconStacked: 1,
     actionSide: 5,
+    /** From the middle of the key to the check: aside, by the digit's size, and up to its top. */
+    checkAside: 0.32,
+    checkRise: { compact: 20, tall: 25 },
     newSide: 14,
     mainSide: 34,
     finished: 18,

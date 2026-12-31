@@ -5,7 +5,7 @@ import { place, startGame } from '../engine/game.ts';
 import { generatePuzzle } from '../engine/generate.ts';
 import { boxOf, columnOf, rowOf } from '../engine/grid.ts';
 import { seededRandom } from '../engine/random.ts';
-import { cellLabel, messageFor, viewCells } from './view.ts';
+import { cellLabel, messageFor, refusal, viewCells } from './view.ts';
 
 const puzzle = generatePuzzle('easy', seededRandom(1));
 const { givens, solution } = puzzle;
@@ -71,6 +71,32 @@ test('the line says what to do, what is wrong and what just happened', () => {
     'Hay 2 números mal',
   );
   assert.equal(messageFor(fill(empties), empty, 'hint'), null);
+});
+
+test('a finished digit is not written again, whatever cell is chosen', () => {
+  const digit = solution[empty];
+  const nine = fill(empties.filter((cell) => solution[cell] === digit));
+  const other = empties.find((cell) => solution[cell] !== digit)!;
+  const wrong = place(nine, other, wrongDigit(other));
+  for (const [game, selected] of [
+    [nine, null],
+    [nine, given],
+    [nine, empty],
+    [nine, other],
+    [wrong, other],
+  ] as const) {
+    const note = refusal(game, selected, digit);
+    assert.deepEqual(note, { finishedDigit: digit });
+    assert.equal(messageFor(game, selected, note), `El ${digit} ya está`);
+  }
+});
+
+test('any other digit is written, except over a fixed one', () => {
+  assert.equal(refusal(fresh, null, solution[empty]), null);
+  assert.equal(refusal(fresh, empty, solution[empty]), null);
+  assert.equal(refusal(fresh, given, solution[empty]), 'fixed');
+  assert.equal(refusal(fresh, given, 0), 'fixed');
+  assert.equal(refusal(fresh, empty, 0), null);
 });
 
 test('a cell is read with its place, its digit and what is special about it', () => {

@@ -4,11 +4,14 @@ import type { Layout } from '../screen/layout.ts';
 import { strings } from '../strings.ts';
 import { leafCorners, theme } from '../theme.ts';
 import { type Action, ActionIcon } from './ActionIcon.tsx';
+import { CheckMark } from './CheckMark.tsx';
 import { Digit } from './Digit.tsx';
 import { Word } from './Word.tsx';
 
 type Props = {
   layout: Layout;
+  /** The digits with all nine in place: their keys are at rest. */
+  finished: number[];
   onDigit: (digit: number) => void;
   onAction: (action: Action) => void;
 };
@@ -19,28 +22,44 @@ const LINES: { digits: number[]; action: Action; label: string }[] = [
   { digits: [7, 8, 9], action: 'hint', label: strings.hintLabel },
 ];
 
-export function Pad({ layout, onDigit, onAction }: Props) {
-  const { gap, keyWidth, keyHeight, keyFont, actionWidth, actionIcon } = layout;
+export function Pad({ layout, finished, onDigit, onAction }: Props) {
+  const { form, gap, keyWidth, keyHeight, keyFont, actionWidth, actionIcon } = layout;
+  // Measured from inside the border.
+  const checkPlace = {
+    left: keyWidth / 2 - size.border + keyFont * space.checkAside,
+    top: keyHeight / 2 - size.border - space.checkRise[form],
+  };
   return (
     <View style={{ gap }}>
       {LINES.map(({ digits, action, label }) => (
         <View key={action} style={[styles.line, { gap, height: keyHeight }]}>
-          {digits.map((digit) => (
-            <Pressable
-              key={digit}
-              accessibilityRole="button"
-              accessibilityLabel={strings.key(digit)}
-              onPress={() => onDigit(digit)}
-              style={({ pressed }) => [
-                styles.button,
-                styles.key,
-                { width: keyWidth },
-                pressed && styles.pressed,
-              ]}
-            >
-              <Digit size={keyFont}>{digit}</Digit>
-            </Pressable>
-          ))}
+          {digits.map((digit) => {
+            const atRest = finished.includes(digit);
+            return (
+              <Pressable
+                key={digit}
+                accessibilityRole="button"
+                accessibilityLabel={atRest ? strings.keyFinished(digit) : strings.key(digit)}
+                onPress={() => onDigit(digit)}
+                style={({ pressed }) => [
+                  styles.button,
+                  styles.key,
+                  { width: keyWidth },
+                  atRest && styles.atRest,
+                  pressed && styles.pressed,
+                ]}
+              >
+                <Digit size={keyFont} style={atRest && styles.atRestDigit}>
+                  {digit}
+                </Digit>
+                {atRest && (
+                  <View style={[styles.check, checkPlace]}>
+                    <CheckMark size={size.check[form]} />
+                  </View>
+                )}
+              </Pressable>
+            );
+          })}
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={label}
@@ -74,6 +93,10 @@ const styles = StyleSheet.create({
     ...leafCorners(leaf.key),
   },
   key: { backgroundColor: color.surface },
+  /** The border stays, unseen, so that nothing moves. */
+  atRest: { backgroundColor: color.background, borderColor: color.background },
+  atRestDigit: { color: color.atRest },
+  check: { position: 'absolute', pointerEvents: 'none' },
   action: {
     flexDirection: 'row',
     gap: space.icon,
